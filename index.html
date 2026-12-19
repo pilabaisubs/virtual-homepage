@@ -1,0 +1,161 @@
+---
+layout: default
+---
+{% assign p = site.data.profile %}
+{% assign all = site.data.projects.projects %}
+{% assign featured = all | where: "featured", true | first %}
+{% assign others = all | where: "featured", false %}
+
+<!-- 히어로 -->
+<section class="hero">
+  <div class="container center">
+    <p class="eyebrow">{{ p.title }}</p>
+    <h1>작은 용기가 <br class="br-sm">밤하늘을 밝히는<br>이야기를 그립니다.</h1>
+    <p class="lead">6~8세 어린이를 위한 그림책을 쓰고 그리는 {{ p.name }}입니다.<br class="br-md"> 수채화의 따뜻함에 새로운 도구를 더해 작업합니다.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#featured">대표작 보기</a>
+      <a class="btn btn-outline" href="{{ featured.attachment.file | relative_url }}" target="_blank" rel="noopener">그림책 읽어보기 →</a>
+    </div>
+  </div>
+  <div class="container">
+    <div class="hero-card" aria-hidden="false">
+      <div class="window-bar"><i></i><i></i><i></i><span>{{ featured.title }} · {{ featured.year }}</span></div>
+      <div class="hero-art">
+        <img class="art a1" src="{{ featured.images[1] | relative_url }}" alt="보미가 반딧불이 루미를 만나는 삽화" loading="lazy">
+        <img class="art a2" src="{{ featured.images[0] | relative_url }}" alt="『{{ featured.title }}』 표지: 달 아래에서 반딧불이를 바라보는 아기 토끼 보미">
+        <img class="art a3" src="{{ featured.images[3] | relative_url }}" alt="보미와 루미가 숲을 걷는 삽화" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 도구 띠 -->
+<section class="strip">
+  <div class="container">
+    <ul class="chips">
+      {% for t in featured.tools %}<li>{{ t }}</li>{% endfor %}
+      <li>Photoshop</li><li>Illustrator</li><li>Figma</li><li>InDesign</li>
+    </ul>
+    <p class="strip-label">작품을 만드는 데 함께한 도구들</p>
+  </div>
+</section>
+
+<!-- 소개 -->
+<section id="about" class="section">
+  <div class="container">
+    <p class="eyebrow">소개</p>
+    <h2>아이도, 어른도 <br class="br-sm">좋아하는 이야기를 목표로.</h2>
+    <p class="lead left">{{ p.about }}</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>학력</h3>
+        {% for e in p.education %}
+        <p class="big">{{ e.school }}</p>
+        <p class="muted">{{ e.major }} · {{ e.period }}</p>
+        {% endfor %}
+        <h3 class="mt">활동 지역</h3>
+        <p class="big">{{ p.location }}</p>
+      </div>
+      <div class="card">
+        <h3>수상</h3>
+        <ul class="timeline">
+          {% for a in p.awards %}
+          <li><span class="year">{{ a.year }}</span><div><p class="big">{{ a.name }}</p><p class="muted">『{{ a.work }}』</p></div></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 대표작 -->
+<section id="featured" class="section pad-0">
+  <div class="container">
+    <div class="band dark">
+      <p class="eyebrow light">대표작 · {{ featured.year }}</p>
+      <h2>『{{ featured.title }}』</h2>
+      <p class="lead light">{{ featured.summary }}</p>
+      <div class="featured-grid">
+        <div class="cover"><img src="{{ featured.thumbnail | relative_url }}" alt="『{{ featured.title }}』 표지"></div>
+        <div class="detail">
+          <p class="light-p">{{ featured.description }}</p>
+          <dl class="meta">
+            <div><dt>역할</dt><dd>{{ featured.role | join: " · " }}</dd></div>
+            <div><dt>출판</dt><dd>{{ featured.publisher }}</dd></div>
+            <div><dt>구성</dt><dd>{{ featured.format }}</dd></div>
+          </dl>
+          <ul class="chips on-dark">{% for t in featured.tools %}<li>{{ t }}</li>{% endfor %}</ul>
+          <div class="actions left">
+            <a class="btn btn-white" href="{{ featured.attachment.file | relative_url }}" target="_blank" rel="noopener">{{ featured.attachment.label }}</a>
+            <a class="btn btn-ghost" href="{{ featured.attachment.file | relative_url }}" download>PDF 내려받기</a>
+          </div>
+        </div>
+      </div>
+      <h3 class="gallery-title">삽화 갤러리</h3>
+      <div class="gallery">
+        {% for img in featured.images %}
+        <button class="thumb" data-lightbox="{{ img | relative_url }}" data-caption="『{{ featured.title }}』 삽화 {{ forloop.index }} / {{ featured.images.size }}" aria-label="삽화 {{ forloop.index }} 크게 보기">
+          <img src="{{ img | relative_url }}" alt="『{{ featured.title }}』 삽화 {{ forloop.index }}" loading="lazy">
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 작품 -->
+<section id="works" class="section">
+  <div class="container">
+    <p class="eyebrow">작품</p>
+    <h2>그림책에서 벽화까지,<br class="br-sm"> 이야기가 닿는 곳마다.</h2>
+    <div class="cards">
+      {% for w in others %}
+      <article class="work">
+        <div class="ph ph-{{ forloop.index }}" role="img" aria-label="{{ w.title }} (이미지 준비 중)">
+          <span>{{ w.category }}</span>
+        </div>
+        <div class="work-body">
+          <p class="muted">{{ w.year }} · {{ w.role | join: ", " }}</p>
+          <h3>{{ w.title }}</h3>
+          <p>{{ w.summary }}</p>
+          <p class="small muted">{{ w.format }}{% if w.publisher %} · {{ w.publisher }}{% endif %}</p>
+          <ul class="chips sm">{% for t in w.tools %}<li>{{ t }}</li>{% endfor %}</ul>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 기술 -->
+<section id="skills" class="section pad-0">
+  <div class="container">
+    <div class="band blue">
+      <p class="eyebrow light">기술</p>
+      <h2>손으로 그리고, <br class="br-sm">도구로 이어 붙입니다.</h2>
+      <div class="skill-grid">
+        {% for g in site.data.skills.skills %}
+        <div class="skill">
+          <h3>{{ g.group }}</h3>
+          <ul>{% for i in g.items %}<li>{{ i }}</li>{% endfor %}</ul>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 연락 -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="band cta">
+      <p class="eyebrow light">연락처</p>
+      <h2>다음 이야기를 <br class="br-sm">함께 만들어요.</h2>
+      <p class="lead light">그림책 · 삽화 · 교육 콘텐츠 협업 문의를 기다립니다.</p>
+      <div class="actions">
+        <a class="btn btn-white" href="mailto:{{ p.email }}">{{ p.email }}</a>
+        {% for s in p.social %}<a class="btn btn-ghost" href="{{ s.url }}" target="_blank" rel="noopener">{{ s.label }}</a>{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

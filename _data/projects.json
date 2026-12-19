@@ -1,0 +1,92 @@
+{
+  "_notice": "모든 프로젝트·출판사·수치는 실습용 가상 데이터입니다. ISBN은 의도적으로 비워 두었습니다.",
+  "projects": [
+    {
+      "id": "bomi-and-the-lost-star",
+      "title": "보미와 길 잃은 별",
+      "year": 2026,
+      "role": ["글", "그림"],
+      "category": "그림책",
+      "featured": true,
+      "publisher": "달빛책방 (가상)",
+      "format": "A4 세로 · 12쪽 · 삽화 6점",
+      "summary": "깜깜한 숲이 무서운 아기 토끼 보미가 반딧불이 루미의 도움으로 길 잃은 별을 하늘에 돌려보내는 이야기.",
+      "description": "6~8세 독자를 위해 쓴 창작 그림책. 글 쪽과 그림 쪽이 짝을 이루는 펼침면 구조로, 글 쪽은 큰 글씨로 구성했다. 삽화는 ChatGPT ImageGen으로 생성하되, 표지를 기준 이미지로 삼아 캐릭터와 화풍의 일관성을 유지했다.",
+      "tools": ["ChatGPT ImageGen", "Codex CLI", "HTML/CSS", "Edge PDF 출력"],
+      "thumbnail": "assets/images/bomi-cover.jpg",
+      "images": [
+        "assets/images/bomi-cover.jpg",
+        "assets/images/bomi-p03.jpg",
+        "assets/images/bomi-p05.jpg",
+        "assets/images/bomi-p07.jpg",
+        "assets/images/bomi-p09.jpg",
+        "assets/images/bomi-p11.jpg"
+      ],
+      "attachment": { "label": "그림책 전체 보기 (PDF, 2.2MB)", "file": "assets/files/bomi-and-the-lost-star.pdf" }
+    },
+    {
+      "id": "forest-explorers",
+      "title": "우리 동네 숲 탐험대",
+      "year": 2025,
+      "role": ["삽화"],
+      "category": "그림책",
+      "featured": false,
+      "publisher": "초록나무출판 (가상)",
+      "format": "B5 · 32쪽",
+      "summary": "도시 근린공원에서 계절별 곤충과 새를 관찰하는 아이들의 이야기.",
+      "description": "글 작가와 협업하여 계절별 생태 삽화 28점을 제작. 실제 공원 답사 스케치를 바탕으로 정확도를 높였다.",
+      "tools": ["수채화", "Photoshop"],
+      "thumbnail": null,
+      "images": [],
+      "attachment": null
+    },
+    {
+      "id": "emotion-cards",
+      "title": "하루 한 장 감정 카드",
+      "year": 2025,
+      "role": ["기획", "디자인"],
+      "category": "교육 콘텐츠",
+      "featured": false,
+      "publisher": null,
+      "format": "카드 24종",
+      "summary": "초등 저학년이 자신의 감정을 말로 표현하도록 돕는 카드 세트.",
+      "description": "동물 캐릭터 24종으로 기쁨·서운함·설렘 등 감정을 표현. 가상의 초등학교 3개 학급 시범 사용에서 '말하기 활동 참여율이 늘었다'는 교사 의견을 받았다.",
+      "tools": ["Illustrator", "Figma"],
+      "thumbnail": null,
+      "images": [],
+      "attachment": null
+    },
+    {
+      "id": "reading-worksheet",
+      "title": "초등 독서교실 활동지 시리즈",
+      "year": 2024,
+      "role": ["디자인", "편집"],
+      "category": "교육 콘텐츠",
+      "featured": false,
+      "publisher": "별빛독서교실 (가상)",
+      "format": "A4 · 활동지 40종",
+      "summary": "그림책 한 권당 한 장씩, 읽고 나서 그리고 쓰는 활동지.",
+      "description": "독서 지도사와 함께 질문 구성을 다듬고, 학년별 난이도에 맞춰 레이아웃을 설계했다.",
+      "tools": ["InDesign"],
+      "thumbnail": null,
+      "images": [],
+      "attachment": null
+    },
+    {
+      "id": "library-mural",
+      "title": "어린이 도서관 벽화 프로젝트",
+      "year": 2023,
+      "role": ["벽화 디자인", "현장 작업"],
+      "category": "공공 프로젝트",
+      "featured": false,
+      "publisher": "가상구립어린이도서관",
+      "format": "벽면 12m",
+      "summary": "도서관 복도를 '책 속으로 들어가는 길'로 꾸민 벽화.",
+      "description": "지역 자원봉사자 15명과 함께 3주간 작업. 아이 눈높이에 맞춰 하단부에 숨은그림찾기를 배치했다.",
+      "tools": ["아크릴 물감"],
+      "thumbnail": null,
+      "images": [],
+      "attachment": null
+    }
+  ]
+}

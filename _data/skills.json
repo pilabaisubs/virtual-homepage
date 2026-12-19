@@ -1,0 +1,9 @@
+{
+  "_notice": "실습용 가상 데이터입니다.",
+  "skills": [
+    { "group": "창작", "items": ["그림책 글쓰기", "수채화 일러스트", "캐릭터 디자인", "스토리보드"] },
+    { "group": "도구", "items": ["Photoshop", "Illustrator", "Figma", "InDesign"] },
+    { "group": "AI 활용", "items": ["ChatGPT ImageGen 프롬프트 설계", "기준 이미지로 캐릭터 일관성 유지", "Codex CLI 자동화"] },
+    { "group": "기타", "items": ["HTML/CSS 기초", "PDF 출판물 조판", "어린이 독서 지도 협업"] }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "_notice": "이 파일의 모든 인물·단체·연락처·수상 내역은 실습용 가상 데이터입니다.",
+  "name": "한아림",
+  "nameEn": "Arim Han",
+  "title": "어린이 그림책 작가 · 일러스트레이터",
+  "tagline": "작은 용기가 밤하늘을 밝히는 이야기를 그립니다.",
+  "location": "서울, 대한민국",
+  "email": "hello@example.com",
+  "website": "https://example.com/arim-han",
+  "social": [
+    { "label": "Instagram", "url": "https://example.com/arim.draws" },
+    { "label": "Blog", "url": "https://example.com/arim-blog" }
+  ],
+  "about": "6~8세 어린이를 위한 그림책을 쓰고 그립니다. 수채화 질감의 따뜻한 화풍을 좋아하고, 최근에는 생성형 AI 이미지 도구를 직접 쓴 사람의 연출과 결합하는 작업 방식을 실험하고 있습니다. 아이가 혼자 읽어도, 어른이 소리 내어 읽어 주어도 좋은 이야기를 목표로 합니다.",
+  "education": [
+    { "school": "가상예술대학교", "major": "시각디자인", "period": "2015.03 - 2019.02" }
+  ],
+  "awards": [
+    { "year": 2025, "name": "가상 어린이 그림책 공모전 우수상", "work": "우리 동네 숲 탐험대" },
+    { "year": 2023, "name": "가상 일러스트 페어 신진작가상", "work": "골목길 고양이 시리즈" }
+  ]
+}

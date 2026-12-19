@@ -1,0 +1,17 @@
+title: 한아림 | 어린이 그림책 작가 · 일러스트레이터
+description: 작은 용기가 밤하늘을 밝히는 이야기를 그립니다. 그림책 작가 한아림의 포트폴리오.
+lang: ko
+
+# GitHub Pages 배포 시 설정
+# - 사용자 사이트(<id>.github.io): baseurl 비워 두기
+# - 프로젝트 사이트(<id>.github.io/<repo>): baseurl: "/<repo>"
+url: ""
+baseurl: ""
+
+markdown: kramdown
+exclude:
+  - 참고파일
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
