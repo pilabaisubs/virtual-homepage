@@ -4,158 +4,123 @@ layout: default
 {% assign p = site.data.profile %}
 {% assign all = site.data.projects.projects %}
 {% assign featured = all | where: "featured", true | first %}
-{% assign others = all | where: "featured", false %}
 
-<!-- 히어로 -->
-<section class="hero">
-  <div class="container center">
-    <p class="eyebrow">{{ p.title }}</p>
-    <h1>작은 용기가 <br class="br-sm">밤하늘을 밝히는<br>이야기를 그립니다.</h1>
-    <p class="lead">6~8세 어린이를 위한 그림책을 쓰고 그리는 {{ p.name }}입니다.<br class="br-md"> 수채화의 따뜻함에 새로운 도구를 더해 작업합니다.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="#featured">대표작 보기</a>
-      <a class="btn btn-outline" href="{{ featured.attachment.file | relative_url }}" target="_blank" rel="noopener">그림책 읽어보기 →</a>
+<div class="wrap">
+
+  <!-- 마스트헤드 -->
+  <section class="masthead">
+    <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="한아림 로고: 겹쳐진 색 카드와 달">
+      <rect x="4" y="10" width="62" height="62" rx="4" fill="#e0116f"/>
+      <rect x="16" y="22" width="62" height="62" rx="4" fill="#1fa04a"/>
+      <rect x="28" y="34" width="62" height="62" rx="4" fill="#1a8fc4"/>
+      <circle cx="64" cy="58" r="16" fill="#ffd000"/>
+      <circle cx="58" cy="54" r="15" fill="#1a8fc4"/>
+    </svg>
+    <div>
+      <h1>한아림의 그림책 방에<br class="br-sm"> 오신 걸 환영해요</h1>
+      <p class="sub">{{ p.title }}</p>
     </div>
-  </div>
-  <div class="container">
-    <div class="hero-card" aria-hidden="false">
-      <div class="window-bar"><i></i><i></i><i></i><span>{{ featured.title }} · {{ featured.year }}</span></div>
-      <div class="hero-art">
-        <img class="art a1" src="{{ featured.images[1] | relative_url }}" alt="보미가 반딧불이 루미를 만나는 삽화" loading="lazy">
-        <img class="art a2" src="{{ featured.images[0] | relative_url }}" alt="『{{ featured.title }}』 표지: 달 아래에서 반딧불이를 바라보는 아기 토끼 보미">
-        <img class="art a3" src="{{ featured.images[3] | relative_url }}" alt="보미와 루미가 숲을 걷는 삽화" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- 도구 띠 -->
-<section class="strip">
-  <div class="container">
-    <ul class="chips">
-      {% for t in featured.tools %}<li>{{ t }}</li>{% endfor %}
-      <li>Photoshop</li><li>Illustrator</li><li>Figma</li><li>InDesign</li>
-    </ul>
-    <p class="strip-label">작품을 만드는 데 함께한 도구들</p>
-  </div>
-</section>
-
-<!-- 소개 -->
-<section id="about" class="section">
-  <div class="container">
-    <p class="eyebrow">소개</p>
-    <h2>아이도, 어른도 <br class="br-sm">좋아하는 이야기를 목표로.</h2>
-    <p class="lead left">{{ p.about }}</p>
-    <div class="grid-2">
-      <div class="card">
-        <h3>학력</h3>
-        {% for e in p.education %}
-        <p class="big">{{ e.school }}</p>
-        <p class="muted">{{ e.major }} · {{ e.period }}</p>
-        {% endfor %}
-        <h3 class="mt">활동 지역</h3>
-        <p class="big">{{ p.location }}</p>
-      </div>
-      <div class="card">
-        <h3>수상</h3>
-        <ul class="timeline">
-          {% for a in p.awards %}
-          <li><span class="year">{{ a.year }}</span><div><p class="big">{{ a.name }}</p><p class="muted">『{{ a.work }}』</p></div></li>
-          {% endfor %}
-        </ul>
+  <!-- 대표작 (메인 노출) -->
+  <section id="featured" class="featured" aria-labelledby="featured-title">
+    <p class="featured-label"><span class="tag c-yellow">대표작</span> <span class="muted">{{ featured.year }} · {{ featured.category }}</span></p>
+    <div class="featured-main">
+      <button class="thumb cover" data-lightbox="{{ featured.thumbnail | relative_url }}" data-caption="『{{ featured.title }}』 표지" aria-label="표지 크게 보기">
+        <img src="{{ featured.thumbnail | relative_url }}" alt="『{{ featured.title }}』 표지: 달 아래에서 반딧불이를 바라보는 아기 토끼 보미">
+      </button>
+      <div class="featured-text">
+        <h2 id="featured-title">{{ featured.title }}</h2>
+        <p class="lede">{{ featured.summary }}</p>
+        <p class="meta-line">{{ featured.role | join: ", " }} · {{ featured.publisher }} · {{ featured.format }}</p>
+        <p class="btns">
+          <a class="btn btn-yellow" href="{{ featured.attachment.file | relative_url }}" target="_blank" rel="noopener">그림책 읽어보기 (PDF)</a>
+          <a class="btn" href="{{ featured.attachment.file | relative_url }}" download>내려받기</a>
+        </p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- 대표작 -->
-<section id="featured" class="section pad-0">
-  <div class="container">
-    <div class="band dark">
-      <p class="eyebrow light">대표작 · {{ featured.year }}</p>
-      <h2>『{{ featured.title }}』</h2>
-      <p class="lead light">{{ featured.summary }}</p>
-      <div class="featured-grid">
-        <div class="cover"><img src="{{ featured.thumbnail | relative_url }}" alt="『{{ featured.title }}』 표지"></div>
-        <div class="detail">
-          <p class="light-p">{{ featured.description }}</p>
-          <dl class="meta">
-            <div><dt>역할</dt><dd>{{ featured.role | join: " · " }}</dd></div>
-            <div><dt>출판</dt><dd>{{ featured.publisher }}</dd></div>
-            <div><dt>구성</dt><dd>{{ featured.format }}</dd></div>
-          </dl>
-          <ul class="chips on-dark">{% for t in featured.tools %}<li>{{ t }}</li>{% endfor %}</ul>
-          <div class="actions left">
-            <a class="btn btn-white" href="{{ featured.attachment.file | relative_url }}" target="_blank" rel="noopener">{{ featured.attachment.label }}</a>
-            <a class="btn btn-ghost" href="{{ featured.attachment.file | relative_url }}" download>PDF 내려받기</a>
-          </div>
-        </div>
-      </div>
-      <h3 class="gallery-title">삽화 갤러리</h3>
-      <div class="gallery">
-        {% for img in featured.images %}
-        <button class="thumb" data-lightbox="{{ img | relative_url }}" data-caption="『{{ featured.title }}』 삽화 {{ forloop.index }} / {{ featured.images.size }}" aria-label="삽화 {{ forloop.index }} 크게 보기">
-          <img src="{{ img | relative_url }}" alt="『{{ featured.title }}』 삽화 {{ forloop.index }}" loading="lazy">
-        </button>
-        {% endfor %}
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 작품 -->
-<section id="works" class="section">
-  <div class="container">
-    <p class="eyebrow">작품</p>
-    <h2>그림책에서 벽화까지,<br class="br-sm"> 이야기가 닿는 곳마다.</h2>
-    <div class="cards">
-      {% for w in others %}
-      <article class="work">
-        <div class="ph ph-{{ forloop.index }}" role="img" aria-label="{{ w.title }} (이미지 준비 중)">
-          <span>{{ w.category }}</span>
-        </div>
-        <div class="work-body">
-          <p class="muted">{{ w.year }} · {{ w.role | join: ", " }}</p>
-          <h3>{{ w.title }}</h3>
-          <p>{{ w.summary }}</p>
-          <p class="small muted">{{ w.format }}{% if w.publisher %} · {{ w.publisher }}{% endif %}</p>
-          <ul class="chips sm">{% for t in w.tools %}<li>{{ t }}</li>{% endfor %}</ul>
-        </div>
-      </article>
+    <div class="gallery" aria-label="삽화 갤러리">
+      {% for img in featured.images %}
+      <button class="thumb" data-lightbox="{{ img | relative_url }}" data-caption="『{{ featured.title }}』 삽화 {{ forloop.index }} / {{ featured.images.size }}" aria-label="삽화 {{ forloop.index }} 크게 보기">
+        <img src="{{ img | relative_url }}" alt="『{{ featured.title }}』 삽화 {{ forloop.index }}" loading="lazy">
+      </button>
       {% endfor %}
     </div>
-  </div>
-</section>
+    <p class="desc">{{ featured.description }}</p>
+    <p class="tools">{% for t in featured.tools %}<span>{{ t }}</span>{% endfor %}</p>
+  </section>
 
-<!-- 기술 -->
-<section id="skills" class="section pad-0">
-  <div class="container">
-    <div class="band blue">
-      <p class="eyebrow light">기술</p>
-      <h2>손으로 그리고, <br class="br-sm">도구로 이어 붙입니다.</h2>
-      <div class="skill-grid">
-        {% for g in site.data.skills.skills %}
-        <div class="skill">
-          <h3>{{ g.group }}</h3>
-          <ul>{% for i in g.items %}<li>{{ i }}</li>{% endfor %}</ul>
-        </div>
-        {% endfor %}
-      </div>
-    </div>
-  </div>
-</section>
+  <!-- 소개글 -->
+  <section class="intro" id="about">
+    <p>{{ p.about }}</p>
+    <p>작품마다 색이 하나씩 있어요.
+      <a class="tag c-yellow" href="#featured">대표작</a>,
+      <button class="tag c-blue" data-filter="그림책" aria-pressed="false">그림책</button>,
+      <button class="tag c-pink" data-filter="교육 콘텐츠" aria-pressed="false">교육 콘텐츠</button> 그리고
+      <button class="tag c-green" data-filter="공공 프로젝트" aria-pressed="false">공공 프로젝트</button>.
+      색을 누르면 그 작품만 모아 볼 수 있어요.</p>
+    <p>천천히 둘러보고, 마음에 드는 이야기를 발견하시길 바라요.</p>
+    <p class="signoff">따뜻한 밤 보내세요,<br>한아림 드림.</p>
+  </section>
 
-<!-- 연락 -->
-<section id="contact" class="section">
-  <div class="container">
-    <div class="band cta">
-      <p class="eyebrow light">연락처</p>
-      <h2>다음 이야기를 <br class="br-sm">함께 만들어요.</h2>
-      <p class="lead light">그림책 · 삽화 · 교육 콘텐츠 협업 문의를 기다립니다.</p>
-      <div class="actions">
-        <a class="btn btn-white" href="mailto:{{ p.email }}">{{ p.email }}</a>
-        {% for s in p.social %}<a class="btn btn-ghost" href="{{ s.url }}" target="_blank" rel="noopener">{{ s.label }}</a>{% endfor %}
-      </div>
-    </div>
+  <!-- 검색 -->
+  <div class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#999" stroke-width="2.5"/><path d="M15 15l6 6" stroke="#999" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <input id="q" type="search" placeholder="다른 작품 검색" aria-label="작품 검색">
   </div>
-</section>
+
+  <!-- 작품 목록 -->
+  <section id="works" class="works" aria-label="작품">
+    {% for w in all %}
+    {% unless w.featured %}
+      {% case w.category %}
+        {% when "그림책" %}{% assign c = "blue" %}
+        {% when "교육 콘텐츠" %}{% assign c = "pink" %}
+        {% else %}{% assign c = "green" %}
+      {% endcase %}
+    <details class="work" data-cat="{{ w.category }}" data-title="{{ w.title }} {{ w.summary }}">
+      <summary class="c-{{ c }}"><span class="t">{{ w.title }}</span><span class="y">{{ w.year }}</span></summary>
+      <div class="panel b-{{ c }}">
+        <p class="meta-line">{{ w.category }} · {{ w.role | join: ", " }}{% if w.publisher %} · {{ w.publisher }}{% endif %} · {{ w.format }}</p>
+        <p class="lede">{{ w.summary }}</p>
+        <p>{{ w.description }}</p>
+        <p class="tools">{% for t in w.tools %}<span>{{ t }}</span>{% endfor %}</p>
+      </div>
+    </details>
+    {% endunless %}
+    {% endfor %}
+    <p id="empty" class="empty" hidden>찾는 작품이 없어요. 다른 말로 검색해 보세요.</p>
+  </section>
+
+  <!-- 학력·수상 -->
+  <section class="plain">
+    <h2>이력</h2>
+    <h3>학력</h3>
+    {% for e in p.education %}<p>{{ e.school }} · {{ e.major }} <span class="muted">({{ e.period }})</span></p>{% endfor %}
+    <h3>수상</h3>
+    <ul>{% for a in p.awards %}<li><b>{{ a.year }}</b> {{ a.name }} — 『{{ a.work }}』</li>{% endfor %}</ul>
+  </section>
+
+  <!-- 기술 -->
+  <section id="skills" class="plain">
+    <h2>할 수 있는 것</h2>
+    {% assign cols = "blue,pink,green,yellow" | split: "," %}
+    {% for g in site.data.skills.skills %}
+    <div class="skill">
+      <span class="tag c-{{ cols[forloop.index0] }}">{{ g.group }}</span>
+      <p>{{ g.items | join: " · " }}</p>
+    </div>
+    {% endfor %}
+  </section>
+
+  <!-- 연락 -->
+  <section id="contact" class="plain contact">
+    <h2>연락하기</h2>
+    <p>그림책, 삽화, 교육 콘텐츠 협업 문의를 기다려요.</p>
+    <p class="btns">
+      <a class="btn" href="mailto:{{ p.email }}">{{ p.email }}</a>
+      {% for s in p.social %}<a class="btn" href="{{ s.url }}" target="_blank" rel="noopener">{{ s.label }}</a>{% endfor %}
+    </p>
+  </section>
+
+</div>
